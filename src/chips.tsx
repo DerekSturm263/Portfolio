@@ -1,0 +1,40 @@
+'use client'
+
+import { Chip, Stack, Typography } from "@mui/material";
+
+export function Chips({ values }: { values: { text: string, link: string }[] }) {
+  return (
+    <Stack
+      direction='row'
+      spacing={2}
+    >
+      {values.map((value, index) => (
+        <Chip
+          component='a'
+          href={value.link}
+          target="_blank" 
+          rel="noopener noreferrer"
+          clickable
+          sx={{
+            padding: 2,
+            transition: (theme) =>
+              theme.transitions.create([ 'transform' ], {
+                duration: theme.transitions.duration.short
+              }),
+            '&:hover': {
+              transform: 'translateY(-4px)',
+            }
+          }}
+          label={
+            <Typography
+              variant='body2'
+            >
+              {value.text}
+            </Typography>
+          }
+          key={index}
+        />
+      ))}
+    </Stack>
+  )
+}
