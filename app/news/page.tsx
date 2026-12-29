@@ -1,12 +1,13 @@
 import { Header } from '@/src/components';
-import { PostCard } from './post-card';
-import { Stack, Toolbar, Typography } from '@mui/material';
+import { NewsFeed } from './news-feed';
+import { Stack, Toolbar } from '@mui/material';
 import { Metadata } from 'next';
 
 const rssUrl = 'https://dereksturm263.hashnode.dev/rss.xml';
 
 type HashnodePost = {
   title: string;
+  description: string;
   url: string;
   publishedAt: string;
 };
@@ -49,8 +50,16 @@ function parsePosts(xml: string): HashnodePost[] {
   }
 
   return Array.from(channel[1].matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi), ([, item]) => {
+    const articleContent = readTag(item, 'content:encoded');
+    const description = (articleContent || readTag(item, 'description'))
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
     const post = {
       title: readTag(item, 'title'),
+      description: description.length > 500
+        ? `${description.slice(0, 500).trimEnd()}...`
+        : description,
       url: readTag(item, 'link'),
       publishedAt: readTag(item, 'pubDate')
     };
@@ -89,20 +98,9 @@ async function getPosts() {
       ? decodeXml(seriesMatch[1].replace(/<[^>]*>/g, '').trim())
       : null;
 
-    articleUrl.pathname = `${articleUrl.pathname.replace(/\/$/, '')}.md`;
-    articleUrl.search = '';
-    articleUrl.hash = '';
-
-    const articleResponse = await fetch(articleUrl, { next: { revalidate: 3600 } });
-    if (!articleResponse.ok) {
-      throw new Error(`Failed to load Hashnode article: ${articleResponse.status} ${articleResponse.statusText}`);
-    }
-
-    const markdown = await articleResponse.text();
     return {
       ...post,
-      series,
-      markdown: markdown.replace(/^# [^\r\n]+\r?\n+/, '')
+      series
     };
   }));
 }
@@ -132,8 +130,8 @@ export default async function Page() {
             links={[]}
           />
 
-          <Stack spacing={3}>
-            {posts.length > 0 ? posts.map((post) => {
+          <NewsFeed
+            posts={posts.map((post) => {
               const publishedDate = new Date(post.publishedAt);
               const formattedDate = Number.isNaN(publishedDate.getTime())
                 ? null
@@ -144,24 +142,9 @@ export default async function Page() {
                     timeZone: 'UTC'
                   }).format(publishedDate);
 
-              return (
-                <PostCard
-                  key={post.url}
-                  title={post.title}
-                  series={post.series}
-                  url={post.url}
-                  publishedDate={formattedDate}
-                  markdown={post.markdown}
-                />
-              );
-            }) : (
-              <Typography
-                variant='body1'
-              >
-                There are no news posts yet. Stay tuned!
-              </Typography>
-            )}
-          </Stack>
+              return { ...post, publishedDate: formattedDate };
+            })}
+          />
         </Stack>
 
         <br />
