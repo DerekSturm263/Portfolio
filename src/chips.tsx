@@ -15,7 +15,7 @@ export function Chips({ values }: { values: { icon: React.ReactElement, text: st
           target="_blank" 
           rel="noopener noreferrer"
           clickable
-          color='info'
+          color='secondary'
           icon={value.icon}
           sx={{
             padding: 2,

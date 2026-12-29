@@ -9,6 +9,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Climate_Crisis, Signika } from 'next/font/google';
 import Script from 'next/script';
 import { FusionFightersIcon, ModularFPSControllerIcon, SnowbotIcon } from "@/src/icons";
+import { ArrowDropDown } from "@mui/icons-material";
 
 const climateCrisis = Climate_Crisis({
   subsets: [ 'latin' ],
@@ -175,6 +176,10 @@ function TopBar() {
             >
               Products
             </Typography>
+
+            <ArrowDropDown
+              color='info'
+            />
           </Button>
 
           <Menu

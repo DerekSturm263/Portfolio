@@ -24,6 +24,12 @@ const theme = createTheme({
     text: {
       primary: '#FBFFF1',
       secondary: '#F2F7F2'
+    },
+    info: {
+      light: '#FBFFF1',
+      main: '#FBFFF1',
+      dark: '#FBFFF1',
+      contrastText: '#fff',
     }
   },
   typography: {
