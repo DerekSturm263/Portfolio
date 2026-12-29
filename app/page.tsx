@@ -1,7 +1,10 @@
 import { Header } from '@/src/components';
+import { Section } from '@/src/components';
 import { CoolGrid } from '@/src/grid';
-import { Stack, Toolbar, Typography } from '@mui/material';
+import { Link, Stack, Toolbar, Typography } from '@mui/material';
 import { Metadata } from 'next';
+import { getLatestNewsPost, formatPublishedDate } from './news/data';
+import { PostCard } from './news/post-card';
 
 export const metadata: Metadata = {
   title: {
@@ -12,13 +15,15 @@ export const metadata: Metadata = {
 }
 
 export default async function Page() {
+  const latestPost = await getLatestNewsPost();
+
   return (
     <div>
       <main>
         <Toolbar />
 
         <Stack
-          spacing={12}
+          spacing={16}
           px={8}
           marginTop='10vh'
         >
@@ -29,26 +34,46 @@ export default async function Page() {
             links={[]}
           />
 
-          <br />
-          <br />
+          <Section
+            title='Latest News'
+          >
+            {latestPost ? (
+              <PostCard
+                title={latestPost.title}
+                description={latestPost.description}
+                series={latestPost.series}
+                url={latestPost.url}
+                publishedDate={formatPublishedDate(latestPost.publishedAt)}
+              />
+            ) : (
+              <Typography
+                variant='body1'
+              >
+                There are no news posts yet.
+              </Typography>
+            )}
 
-          <Stack>
-            <Typography
-              variant='h3'
+            <Link
+              href='/news'
+              color='primary.light'
             >
-              Products
-            </Typography>
+              See all news
+            </Link>
+          </Section>
 
-            <br />
-
+          <Section
+            title='Products'
+          >
             <CoolGrid
               values={[
                 { label: 'Fusion Fighters', image: '/fusion-fighters/images/fusion-fighters-icon.png', link: '/fusion-fighters' },
-                { label: 'Snowbot', image: '/snowbot/images/snowbot-icon.png', link: '/snowbot' },
-                { label: 'Modular FPS Controller', image: '/modular-fps-controller/images/modular-fps-controller-icon.png', link: '/modular-fps-controller' }
+                { label: 'Modular FPS Controller', image: '/modular-fps-controller/images/modular-fps-controller-icon.png', link: '/modular-fps-controller' },
+                { label: 'My Skill Study', image: '', link: '/my-skill-study' },
+                { label: 'Procedural Map Generator', image: '', link: '/procedural-map-generator' },
+                { label: 'Snowbot', image: '/snowbot/images/snowbot-icon.png', link: '/snowbot' }
               ]}
             />
-          </Stack>
+          </Section>
         </Stack>
         
         <br />

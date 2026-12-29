@@ -1,6 +1,6 @@
 'use client'
 
-import { Card, Grid, Typography } from "@mui/material";
+import { Card, Container, Grid, Typography } from "@mui/material";
 import Image from "next/image";
 
 export function CoolGrid({ values }: { values: { label: string, image: string, link: string }[] }) {
@@ -28,13 +28,23 @@ export function CoolGrid({ values }: { values: { label: string, image: string, l
           }}
           key={index}
         >
-          <Image
-            src={value.image}
-            width={250}
-            height={250}
-            alt='Icon'
-            style={{ display: 'block' }}
-          />
+          {value.image != '' ?
+            <Image
+              src={value.image}
+              width={250}
+              height={250}
+              alt='Icon'
+              style={{ display: 'block' }}
+            />
+          :
+            <Container
+              sx={{
+                width: '250px',
+                height: '250px'
+              }}
+              style={{ display: 'block' }}
+            />
+          }
 
           <Typography
             variant='body1'
