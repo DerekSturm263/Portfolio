@@ -20,7 +20,9 @@ export function PostCard({ title, series, url, publishedDate, markdown }: {
     <Card
       sx={{
         transition: (theme) => theme.transitions.create('transform'),
-        '&:hover': { transform: 'translateY(-4px)' }
+        '&:hover': { transform: 'translateY(-4px)' },
+        borderRadius: '5px',
+        boxShadow: '0px 5px 10px rgba(0, 0, 0, 0.1)'
       }}
     >
       <CardActionArea
