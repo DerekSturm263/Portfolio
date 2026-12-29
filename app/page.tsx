@@ -1,14 +1,14 @@
+import { Header } from '@/src/components';
 import { CoolGrid } from '@/src/grid';
-import { Card, Grid, Stack, Toolbar, Typography } from '@mui/material';
+import { Stack, Toolbar, Typography } from '@mui/material';
 import { Metadata } from 'next';
-import Image from 'next/image';
 
 export const metadata: Metadata = {
   title: {
-    template: '%s | DerekSturm.dev',
-    default: 'DerekSturm.dev',
+    template: '%s | Derek Sturm',
+    default: 'Derek Sturm',
   },
-  description: 'Check out different products created by Derek Sturm.'
+  description: 'Check out different products and websites created by Derek Sturm.'
 }
 
 export default async function Page() {
@@ -22,26 +22,12 @@ export default async function Page() {
           px={8}
           marginTop='10vh'
         >
-          <Stack
-            direction='row'
-            sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
-          >
-            <Stack
-              spacing={2}
-            >
-              <Typography
-                variant='h1'
-              >
-                Home
-              </Typography>
-
-              <Typography
-                variant='body1'
-                >
-                Welcome to DerekSturm.dev. This website contains links and information about the various projects that I (Derek) have been working on.
-              </Typography>
-            </Stack>
-          </Stack>
+          <Header
+            title='Home'
+            description='Welcome to DerekSturm.dev. This website contains links and information about the various projects that I (Derek) have been working on.'
+            icon=''
+            links={[]}
+          />
 
           <br />
           <br />

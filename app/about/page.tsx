@@ -1,6 +1,8 @@
+import { Header } from '@/src/components';
+import { DiscordIcon } from '@/src/icons';
+import { Email, Instagram, LinkedIn, X, YouTube } from '@mui/icons-material';
 import { Stack, Toolbar, Typography } from '@mui/material';
 import { Metadata } from 'next';
-import Image from 'next/image';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -18,37 +20,19 @@ export default async function Page() {
           px={8}
           marginTop='10vh'
         >
-          <Stack
-            direction='row'
-            sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
-          >
-            <Stack
-              spacing={2}
-            >
-              <Typography
-                variant='h1'
-              >
-                About
-              </Typography>
-
-              <Typography
-                variant='body1'
-                >
-                Welcome to DerekSturm.dev. This website contains links and information about the various projects that I (Derek) have been working on.
-              </Typography>
-            </Stack>
-            
-            <Image
-              src="/contact/pfp.jpg"
-              width={300}
-              height={300}
-              alt='Derek'
-              style={{
-                borderRadius: '25px',
-                boxShadow: '0px 5px 10px rgba(0, 0, 0, 0.1)'
-              }}
-            />
-          </Stack>
+          <Header
+            title='About Me'
+            description='Welcome to DerekSturm.dev. This website contains links and information about the various projects that I (Derek) have been working on. Click any of the links below to contact me.'
+            icon='/contact/pfp.jpg'
+            links={[
+              { icon: <Email />, text: 'Email', link: 'mailto:dereksturm263@gmail.com' },
+              { icon: <LinkedIn />, text: 'LinkedIn', link: 'https://www.linkedin.com/in/derek-sturm/' },
+              { icon: <X />, text: 'X', link: 'https://x.com/sturm263' },
+              { icon: <Instagram />, text: 'Instagram', link: 'https://www.instagram.com/dereksturm263/' },
+              { icon: <YouTube />, text: 'YouTube', link: 'https://www.youtube.com/@dereksturm263' },
+              { icon: <DiscordIcon />, text: 'Discord', link: 'https://discord.com/users/227495406026620938' }
+            ]}
+          />
 
           <br />
           <br />
@@ -68,6 +52,7 @@ export default async function Page() {
               As far as programming goes, I have experience with TypeScript, JavaScript, Java, Python, HTML, CSS, C#, C, C++, and Lua. I have experience with Unity, Android Studio, Visual Studio, Rider, Google Cloud, GitHub Actions, and more. I know how to implement Generative AI text and audio using the Gemini API and have experience automating systems using Google Scripts. To sum it up, if I'm dedicated to figure something out, I will.
             </Typography>
           </Stack>
+
         </Stack>
       
         <br />

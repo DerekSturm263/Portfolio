@@ -1,8 +1,7 @@
-import { Masonry } from '@mui/lab';
 import { List, ListItem, ListItemText, Stack, Toolbar, Typography } from '@mui/material';
 import { Metadata } from 'next';
-import Image from 'next/image';
-import { Chips } from '../../src/chips';
+import { Background, Header, MediaGallery } from '@/src/components';
+import { DiscordIcon, TopGGIcon } from '@/src/icons';
 
 export const metadata: Metadata = {
   title: 'Snowbot',
@@ -29,55 +28,27 @@ export default async function Page() {
   return (
     <div>
       <main>
+        <Background
+          url='/snowbot/images/snowbot-background.png'
+        />
+
         <Toolbar />
 
         <Stack
-          spacing={12}
+          spacing={16}
           px={8}
           marginTop='10vh'
         >
-          <Stack
-            direction='row'
-            sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
-          >
-            <Stack
-              spacing={2}
-            >
-              <Typography
-                variant='h1'
-              >
-                Snowbot
-              </Typography>
-
-              <Typography
-                variant='body1'
-              >
-                Snowball fight! This bot adds the ability to collect and throw snow at server members!
-              </Typography>
-
-              <Chips
-                values={[
-                  { text: 'Add to Server', link: 'https://discord.com/discovery/applications/1051258033931563118' },
-                  { text: 'Join Support Server', link: 'https://discord.gg/jrzcKRRxAg' },
-                  { text: 'View on Top.gg', link: 'https://top.gg/bot/1051258033931563118' }
-                ]}
-              />
-            </Stack>
-
-            <Image
-              src="/snowbot/images/snowbot-icon.png"
-              width={300}
-              height={300}
-              alt='Snowbot Discord icon'
-              style={{
-                borderRadius: '25px',
-                boxShadow: '0px 5px 10px rgba(0, 0, 0, 0.1)'
-              }}
-            />
-          </Stack>
-
-          <br />
-          <br />
+          <Header
+            title='Snowbot'
+            description='Snowball fight! This bot adds the ability to collect and throw snow at server members!'
+            icon='/snowbot/images/snowbot-icon.png'
+            links={[
+              { icon: <DiscordIcon />, text: 'Add to Server', link: 'https://discord.com/discovery/applications/1051258033931563118' },
+              { icon: <DiscordIcon />, text: 'Join Support Server', link: 'https://discord.gg/jrzcKRRxAg' },
+              { icon: <TopGGIcon />, text: 'View on Top.gg', link: 'https://top.gg/bot/1051258033931563118' }
+            ]}
+          />
 
           <Stack
             spacing={2}
@@ -173,35 +144,12 @@ export default async function Page() {
             </List>
           </Stack>
 
-          <Stack>
-            <Typography
-              variant='h3'
-            >
-              Media
-            </Typography>
+          <MediaGallery
+            images={images}
+          />
 
-            <br />
-
-            <Masonry
-              columns={4}
-              spacing={3}
-            >
-              {images.map(({ default: image }, index) =>
-                <Image
-                  src={image}
-                  width={image.width}
-                  height={image.height}
-                  alt={`Snowbot screenshot ${index + 1}`}
-                  key={image.src}
-                  style={{
-                    height: 'auto',
-                    borderRadius: 10,
-                    boxShadow: '0px 5px 10px rgba(0, 0, 0, 0.35)'
-                  }}
-                />
-              )}
-            </Masonry>
-          </Stack>
+          <br />
+          <br />
         </Stack>
       </main>
     </div>

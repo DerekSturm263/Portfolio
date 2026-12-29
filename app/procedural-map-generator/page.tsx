@@ -1,8 +1,7 @@
-import { Masonry } from '@mui/lab';
 import { Stack, Toolbar, Typography } from '@mui/material';
 import { Metadata } from 'next';
-import Image from 'next/image';
-import { Chips } from '../../src/chips';
+import { Background, Header, MediaGallery } from '@/src/components';
+import { UnityIcon } from '@/src/icons';
 
 export const metadata: Metadata = {
   title: 'Procedural Map Generator',
@@ -19,42 +18,25 @@ export default async function Page() {
   return (
     <div>
       <main>
+        <Background
+          url='/procedural-map-generator/images/procedural-map-generator-background.png'
+        />
+
         <Toolbar />
 
         <Stack
-          spacing={12}
+          spacing={16}
           px={8}
           marginTop='10vh'
         >
-          <Stack
-            direction='row'
-            sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
-          >
-            <Stack
-              spacing={2}
-            >
-              <Typography
-                variant='h1'
-              >
-                Procedural Map Generator
-              </Typography>
-
-              <Typography
-                variant='body1'
-              >
-                Effortlessly create top-down 2D procedurally-generated maps for your game with support for custom tiles and entities.
-              </Typography>
-
-              <Chips
-                values={[
-                  { text: 'View on Asset Store', link: '' }
-                ]}
-              />
-            </Stack>
-          </Stack>
-
-          <br />
-          <br />
+          <Header
+            title='Procedural Map Generator'
+            description='Effortlessly create top-down 2D procedurally-generated maps for your game with support for custom tiles and entities.'
+            icon=''
+            links={[
+              { icon: <UnityIcon />, text: 'Purchase on Unity Asset Store', link: '' }
+            ]}
+          />
 
           <Stack
             spacing={2}
@@ -72,35 +54,12 @@ export default async function Page() {
             </Typography>
           </Stack>
 
-          <Stack>
-            <Typography
-              variant='h3'
-            >
-              Media
-            </Typography>
+          <MediaGallery
+            images={images}
+          />
 
-            <br />
-
-            <Masonry
-              columns={4}
-              spacing={3}
-            >
-              {images.map(({ default: image }, index) =>
-                <Image
-                  src={image}
-                  width={image.width}
-                  height={image.height}
-                  alt={`Snowbot screenshot ${index + 1}`}
-                  key={image.src}
-                  style={{
-                    height: 'auto',
-                    borderRadius: 10,
-                    boxShadow: '0px 5px 10px rgba(0, 0, 0, 0.35)'
-                  }}
-                />
-              )}
-            </Masonry>
-          </Stack>
+          <br />
+          <br />
         </Stack>
       </main>
     </div>

@@ -2,7 +2,7 @@
 
 import { Chip, Stack, Typography } from "@mui/material";
 
-export function Chips({ values }: { values: { text: string, link: string }[] }) {
+export function Chips({ values }: { values: { icon: React.ReactElement, text: string, link: string }[] }) {
   return (
     <Stack
       direction='row'
@@ -15,6 +15,8 @@ export function Chips({ values }: { values: { text: string, link: string }[] }) 
           target="_blank" 
           rel="noopener noreferrer"
           clickable
+          color='info'
+          icon={value.icon}
           sx={{
             padding: 2,
             transition: (theme) =>

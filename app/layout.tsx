@@ -1,12 +1,14 @@
 'use client'
 
-import { AppBar, Button, Menu, MenuItem, Stack, Toolbar, Typography } from "@mui/material";
+import { AppBar, Button, ListItemIcon, ListItemText, Menu, MenuItem, Stack, Toolbar, Typography } from "@mui/material";
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import theme from "./theme";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Climate_Crisis, Signika } from 'next/font/google';
+import Script from 'next/script';
+import { FusionFightersIcon, ModularFPSControllerIcon, SnowbotIcon } from "@/src/icons";
 
 const climateCrisis = Climate_Crisis({
   subsets: [ 'latin' ],
@@ -37,15 +39,51 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           theme={theme}
         >
           <CssBaseline />
-          
+
           <header>
             <TopBar />
           </header>
 
           {children}
         </ThemeProvider>
+
+        <BuyMeACoffeeWidget />
       </body>
     </html>
+  );
+}
+
+function BuyMeACoffeeWidget() {
+  const [ scriptLoaded, setScriptLoaded ] = useState(false);
+  const initialized = useRef(false);
+
+  useEffect(() => {
+    if (!scriptLoaded || initialized.current) {
+      return;
+    }
+
+    initialized.current = true;
+
+    if (document.readyState !== 'loading') {
+      window.dispatchEvent(new Event('DOMContentLoaded'));
+    }
+  }, [scriptLoaded]);
+
+  return (
+    <Script
+      data-name="BMC-Widget"
+      data-cfasync="false"
+      src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js"
+      data-id="dereksturm263"
+      data-description="Support me on Buy me a coffee!"
+      data-message="If you want to support me, click here!"
+      data-color="#5F7FFF"
+      data-position="Right"
+      data-x_margin="18"
+      data-y_margin="18"
+      strategy="afterInteractive"
+      onReady={() => setScriptLoaded(true)}
+    />
   );
 }
 
@@ -67,7 +105,7 @@ function TopBar() {
         zIndex: (theme) => theme.zIndex.drawer + 1,
         backgroundColor: 'rgba(0, 0, 0, 0.001)',
         boxShadow: 'none',
-        backdropFilter: 'blur(12px)'
+        backdropFilter: 'blur(10px)'
       }}
     >
       <Toolbar
@@ -114,7 +152,7 @@ function TopBar() {
             <Typography
               variant="subtitle1"
             >
-              About
+              About Me
             </Typography>
           </Button>
 
@@ -149,21 +187,33 @@ function TopBar() {
               component='a'
               href="/fusion-fighters"
             >
-              Fusion Fighters
+              <ListItemIcon>
+                <FusionFightersIcon />
+              </ListItemIcon>
+              
+              <ListItemText>
+                Fusion Fighters
+              </ListItemText>
             </MenuItem>
             
             <MenuItem
               component='a'
               href="/modular-fps-controller"
             >
-              Modular FPS Controller
+              <ListItemIcon>
+                <ModularFPSControllerIcon />
+              </ListItemIcon>
+              
+              <ListItemText>
+                Modular FPS Controller
+              </ListItemText>
             </MenuItem>
             
             <MenuItem
               component='a'
               href="/my-skill-study"
             >
-              MySkillStudy.com
+              My Skill Study
             </MenuItem>
             
             <MenuItem
@@ -177,30 +227,15 @@ function TopBar() {
               component='a'
               href="/snowbot"
             >
-              Snowbot
+              <ListItemIcon>
+                <SnowbotIcon />
+              </ListItemIcon>
+              
+              <ListItemText>
+                Snowbot
+              </ListItemText>
             </MenuItem>
           </Menu>
-          
-          <Button
-            variant='text'
-            href='/contact'
-            sx={{
-              textTransform: 'capitalize',
-              transition: (theme) =>
-                theme.transitions.create([ 'transform' ], {
-                  duration: theme.transitions.duration.short
-                }),
-              '&:hover': {
-                transform: 'translateY(-4px)',
-              }
-            }}
-          >
-            <Typography
-              variant="subtitle1"
-            >
-              Contact
-            </Typography>
-          </Button>
         </Stack>
       </Toolbar>
     </AppBar>
