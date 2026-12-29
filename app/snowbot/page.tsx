@@ -51,7 +51,6 @@ export default async function Page() {
               { icon: <Comment />, text: 'Feature Request', link: 'https://sk-studios.atlassian.net/jira/software/form/31509e68-4740-4bf7-bb37-24eda6da691f?atlOrigin=eyJpIjoiZThkNzYxODY1MjIxNDhlYTg1ZTI3OWYxODkxYjVkNGUiLCJwIjoiaiJ9' },
               { icon: <BugReport />, text: 'Bug Report', link: 'https://sk-studios.atlassian.net/jira/software/form/f37526b9-8d4e-454c-9997-d6a58d8e8c8c?atlOrigin=eyJpIjoiN2QwYTY0YmM3ZDBhNGM2NGJiYzM5ZGNhMTNiNzhjMjgiLCJwIjoiaiJ9' }
             ]}
-            badge='https://github.com/Storm-King-Studios/Snowbot/actions/workflows/pull-main.yml/badge.svg'
           />
 
           <Section

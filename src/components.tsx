@@ -2,7 +2,7 @@ import { Box, Stack, Typography } from "@mui/material";
 import { Chips } from "./chips";
 import Image from "next/image";
 
-export function Header({ title, description, icon, links, badge }: { title: string, description: string, icon: string, links: { icon: React.ReactElement, text: string, link: string }[], badge: string }) {
+export function Header({ title, description, icon, links }: { title: string, description: string, icon: string, links: { icon: React.ReactElement, text: string, link: string }[] }) {
   return (
     <Stack
       direction='row'
