@@ -23,7 +23,7 @@ export default async function Page() {
           <Header
             title='About Me'
             description='Welcome to DerekSturm.dev. This website contains links and information about the various projects that I (Derek) have been working on. Click any of the links below to contact me.'
-            icon='/contact/pfp.jpg'
+            icon='/favicon.ico'
             links={[
               { icon: <Email />, text: 'Email', link: 'mailto:dereksturm263@gmail.com' },
               { icon: <LinkedIn />, text: 'LinkedIn', link: 'https://www.linkedin.com/in/derek-sturm/' },
