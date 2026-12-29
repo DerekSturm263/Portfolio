@@ -153,7 +153,7 @@ function TopBar() {
             <Typography
               variant="subtitle1"
             >
-              About Me
+              About
             </Typography>
           </Button>
 

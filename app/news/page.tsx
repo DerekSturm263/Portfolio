@@ -7,7 +7,6 @@ const rssUrl = 'https://dereksturm263.hashnode.dev/rss.xml';
 
 type HashnodePost = {
   title: string;
-  description: string;
   url: string;
   publishedAt: string;
 };
@@ -20,6 +19,7 @@ function decodeXml(value: string) {
         const numeric = code[1].toLowerCase() === 'x'
           ? Number.parseInt(code.slice(2), 16)
           : Number.parseInt(code.slice(1), 10);
+          
         return Number.isInteger(numeric) && numeric >= 0 && numeric <= 0x10ffff
           ? String.fromCodePoint(numeric)
           : entity;
@@ -49,14 +49,8 @@ function parsePosts(xml: string): HashnodePost[] {
   }
 
   return Array.from(channel[1].matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi), ([, item]) => {
-    const description = readTag(item, 'description')
-      .replace(/<[^>]*>/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-      
     const post = {
       title: readTag(item, 'title'),
-      description,
       url: readTag(item, 'link'),
       publishedAt: readTag(item, 'pubDate')
     };
@@ -75,7 +69,42 @@ async function getPosts() {
     throw new Error(`Failed to load Hashnode RSS feed: ${response.status} ${response.statusText}`);
   }
 
-  return parsePosts(await response.text());
+  const posts = parsePosts(await response.text());
+  return Promise.all(posts.map(async (post) => {
+    const articleUrl = new URL(post.url);
+    if (articleUrl.protocol !== 'https:' || articleUrl.hostname !== 'dereksturm263.hashnode.dev') {
+      throw new Error(`Unexpected Hashnode article URL: ${post.url}`);
+    }
+
+    const pageResponse = await fetch(articleUrl, { next: { revalidate: 3600 } });
+    if (!pageResponse.ok) {
+      throw new Error(`Failed to load Hashnode article page: ${pageResponse.status} ${pageResponse.statusText}`);
+    }
+
+    const articleHtml = await pageResponse.text();
+    const seriesMatch = articleHtml.match(
+      /<a\b[^>]*href="(?:https:\/\/[^"]+)?\/series\/[^"]+"[^>]*>[\s\S]*?<span[^>]*>\s*Part of series\s*<\/span>\s*<span[^>]*>([\s\S]*?)<\/span>[\s\S]*?<\/a>/i
+    );
+    const series = seriesMatch
+      ? decodeXml(seriesMatch[1].replace(/<[^>]*>/g, '').trim())
+      : null;
+
+    articleUrl.pathname = `${articleUrl.pathname.replace(/\/$/, '')}.md`;
+    articleUrl.search = '';
+    articleUrl.hash = '';
+
+    const articleResponse = await fetch(articleUrl, { next: { revalidate: 3600 } });
+    if (!articleResponse.ok) {
+      throw new Error(`Failed to load Hashnode article: ${articleResponse.status} ${articleResponse.statusText}`);
+    }
+
+    const markdown = await articleResponse.text();
+    return {
+      ...post,
+      series,
+      markdown: markdown.replace(/^# [^\r\n]+\r?\n+/, '')
+    };
+  }));
 }
 
 export const metadata: Metadata = {
@@ -119,9 +148,10 @@ export default async function Page() {
                 <PostCard
                   key={post.url}
                   title={post.title}
-                  description={post.description}
+                  series={post.series}
                   url={post.url}
                   publishedDate={formattedDate}
+                  markdown={post.markdown}
                 />
               );
             }) : (

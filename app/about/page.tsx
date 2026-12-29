@@ -5,7 +5,7 @@ import { Stack, Toolbar, Typography } from '@mui/material';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'About Me',
+  title: 'About',
   description: 'Learn more about this website.'
 }
 
@@ -21,7 +21,7 @@ export default async function Page() {
           marginTop='10vh'
         >
           <Header
-            title='About Me'
+            title='About'
             description='Welcome to DerekSturm.dev. This website acts as a living resume/portfolio and contains links to all projects I have worked on. Click any of the links below to contact or follow me. My inbox is always open to requests and feedback.'
             icon='/favicon.ico'
             links={[
