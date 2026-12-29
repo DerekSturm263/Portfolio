@@ -77,7 +77,7 @@ function BuyMeACoffeeWidget() {
       src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js"
       data-id="dereksturm263"
       data-description="Support me on Buy me a coffee!"
-      data-message="If you want to support me, click here!"
+      data-message="Support me on Buy me a coffee!"
       data-color="#5F7FFF"
       data-position="Right"
       data-x_margin="18"

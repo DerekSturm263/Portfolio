@@ -1,6 +1,6 @@
 import { Stack, Toolbar, Typography } from '@mui/material';
 import { Metadata } from 'next';
-import { Background, Header, MediaGallery } from '@/src/components';
+import { Background, Header, MediaGallery, Section } from '@/src/components';
 import { UnityIcon } from '@/src/icons';
 
 export const metadata: Metadata = {
@@ -38,21 +38,15 @@ export default async function Page() {
             ]}
           />
 
-          <Stack
-            spacing={2}
+          <Section
+            title='About'
           >
-            <Typography
-              variant='h3'
-            >
-              About
-            </Typography>
-
             <Typography
               variant='body1'
             >
               Procedural Map Generator adds a component and 2 scriptable objects for generating top-down procedural maps. These maps can output to any function, meaning they can be used with Unity's tilemap system or any custom tile system you may be using. Rooms are created in a unique way that allow them to be specially designed while still having lots of procedural variation.
             </Typography>
-          </Stack>
+          </Section>
 
           <MediaGallery
             images={images}

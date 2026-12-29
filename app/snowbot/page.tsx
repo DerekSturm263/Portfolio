@@ -1,6 +1,6 @@
 import { List, ListItem, ListItemText, Stack, Toolbar, Typography } from '@mui/material';
 import { Metadata } from 'next';
-import { Background, Header, MediaGallery } from '@/src/components';
+import { Background, Header, MediaGallery, Section } from '@/src/components';
 import { DiscordIcon, TopGGIcon } from '@/src/icons';
 
 export const metadata: Metadata = {
@@ -50,29 +50,19 @@ export default async function Page() {
             ]}
           />
 
-          <Stack
-            spacing={2}
+          <Section
+            title='About'
           >
-            <Typography
-              variant='h3'
-            >
-              About
-            </Typography>
-
             <Typography
               variant='body1'
             >
               Snowbot adds snowball fights to your server to increase engagement. Users can collect and throw snowballs, build snow structures that block incoming hits, raise pets that give bonuses, give gifts to other users, earn achievements, and more! Snowbot is a great way to give your server a festive twist over the Winter season (or to keep some of that Winter magic once it's over).
             </Typography>
-            
-            <br />
-            
-            <Typography
-              variant='body1'
-            >
-              Features:
-            </Typography>
+          </Section>
 
+          <Section
+            title='Commands'
+          >
             <List
               dense={true}
             >
@@ -142,7 +132,7 @@ export default async function Page() {
                 />
               </ListItem>
             </List>
-          </Stack>
+          </Section>
 
           <MediaGallery
             images={images}

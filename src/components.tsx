@@ -46,6 +46,22 @@ export function Header({ title, description, icon, links }: { title: string, des
   );
 }
 
+export function Section({ title, children }: Readonly<{ title: string, children: React.ReactNode }>) {
+  return (
+    <Stack
+      spacing={2}
+    >
+      <Typography
+        variant='h3'
+      >
+        {title}
+      </Typography>
+
+      {children}
+    </Stack>
+  );
+}
+
 export function MediaGallery({ images }: { images: typeof import('.png')[] }) {
   return (
     <Stack>

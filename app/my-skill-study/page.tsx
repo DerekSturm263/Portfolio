@@ -1,4 +1,5 @@
-import { Header, MediaGallery } from '@/src/components';
+import { Header, MediaGallery, Section } from '@/src/components';
+import { Language } from '@mui/icons-material';
 import { Stack, Toolbar, Typography } from '@mui/material';
 import { Metadata } from 'next';
 
@@ -23,30 +24,20 @@ export default async function Page() {
             description='Learn and practice any skill using a hand-curated self-paced online curriculum.'
             icon=''
             links={[
-              { icon: <></>, text: 'Go to Website', link: 'https://myskillstudy.com/' }
+              { icon: <Language />, text: 'Go to Website', link: 'https://myskillstudy.com/' }
             ]}
           />
 
-          <Stack
-            spacing={2}
+          <Section
+            title='About'
           >
-            <Typography
-              variant='h3'
-            >
-              About
-            </Typography>
-
             <Typography
               variant='body1'
             >
               MySkillStudy.com is a website that lets users easily take and create online courses in a completely interactive and self-paced environment. Instead of following along with videos, users interact directly with the website with a number of components. Includes components like "Fill-in-the-Blanks", "Sort", "Categorize", "Calculator", "IDE", "Draw", and more.
             </Typography>
-          </Stack>
-
-          <MediaGallery
-            images={[]}
-          />
-
+          </Section>
+          
           <br />
           <br />
         </Stack>

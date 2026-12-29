@@ -1,6 +1,6 @@
 import { List, ListItem, ListItemText, Stack, Toolbar, Typography } from '@mui/material';
 import { Metadata } from 'next';
-import { Background, Header, MediaGallery } from '@/src/components';
+import { Background, Header, MediaGallery, Section } from '@/src/components';
 import { UnityIcon } from '@/src/icons';
 
 export const metadata: Metadata = {
@@ -47,29 +47,19 @@ export default async function Page() {
             ]}
           />
 
-          <Stack
-            spacing={2}
+          <Section
+            title='About'
           >
-            <Typography
-              variant='h3'
-            >
-              About
-            </Typography>
-
             <Typography
               variant='body1'
             >
               Modular FPS Controller adds 4 new components and 1 new scriptable object to make adding first-person characters to your game as easy as possible. With these, adding custom features (like dashing, ground pounding, etc.) can be done without writing special code and works out-of-the-box with local multiplayer setups using the new Unity Input System.
             </Typography>
-            
-            <br />
-            
-            <Typography
-              variant='body1'
-            >
-              Features:
-            </Typography>
+          </Section>
 
+          <Section
+            title='Features'
+          >
             <List
               dense={true}
             >
@@ -103,7 +93,7 @@ export default async function Page() {
                 />
               </ListItem>
             </List>
-          </Stack>
+          </Section>
 
           <MediaGallery
             images={images}

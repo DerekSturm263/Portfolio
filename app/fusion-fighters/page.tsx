@@ -1,6 +1,6 @@
 import { Stack, Toolbar, Typography } from '@mui/material';
 import { Metadata } from 'next';
-import { Background, Header, MediaGallery } from '@/src/components';
+import { Background, Header, MediaGallery, Section } from '@/src/components';
 
 export const metadata: Metadata = {
   title: 'Fusion Fighters',
@@ -39,21 +39,15 @@ export default async function Page() {
             ]}
           />
 
-          <Stack
-            spacing={2}
+          <Section
+            title='About'
           >
-            <Typography
-              variant='h3'
-            >
-              About
-            </Typography>
-
             <Typography
               variant='body1'
             >
               In Fusion Fighters, instead of picking from an existing roster of characters, you unlock new weapons and abilities over time that you can use to customize your own unique characters that you can use to battle other players online or in-person. This also includes cosmetics like headwear, tops, and footwear. You can also customize colors, add decals, and more.
             </Typography>
-          </Stack>
+          </Section>
           
           <MediaGallery
             images={images}
