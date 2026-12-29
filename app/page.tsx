@@ -25,7 +25,7 @@ export default async function Page() {
           <Header
             title='Home'
             description='Welcome to DerekSturm.dev. This website contains links and information about the various projects that I (Derek) have been working on.'
-            icon=''
+            icon='/favicon.ico'
             links={[]}
           />
 

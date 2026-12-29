@@ -159,6 +159,27 @@ function TopBar() {
 
           <Button
             variant='text'
+            href='/news'
+            sx={{
+              textTransform: 'capitalize',
+              transition: (theme) =>
+                theme.transitions.create([ 'transform' ], {
+                  duration: theme.transitions.duration.short
+                }),
+              '&:hover': {
+                transform: 'translateY(-4px)',
+              }
+            }}
+          >
+            <Typography
+              variant="subtitle1"
+            >
+              News
+            </Typography>
+          </Button>
+
+          <Button
+            variant='text'
             onClick={handleClick}
             sx={{
               textTransform: 'capitalize',
