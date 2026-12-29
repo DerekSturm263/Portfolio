@@ -7,6 +7,8 @@ export function Chips({ values }: { values: { icon: React.ReactElement, text: st
     <Stack
       direction='row'
       spacing={2}
+      useFlexGap
+      sx={{ flexWrap: 'wrap' }}
     >
       {values.map((value, index) => (
         <Chip
