@@ -5,7 +5,7 @@ import { Stack, Toolbar, Typography } from '@mui/material';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'About',
+  title: 'About Me',
   description: 'Learn more about this website.'
 }
 
